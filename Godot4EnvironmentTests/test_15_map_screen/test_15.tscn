@@ -1,8 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://3kp2ih2rigdd"]
+[gd_scene format=3 uid="uid://3kp2ih2rigdd"]
 
+[ext_resource type="Script" uid="uid://cnijtdclgxflw" path="res://test_15_map_screen/src/map_screen.gd" id="1_im3bc"]
 [ext_resource type="PackedScene" uid="uid://dtog8k46ysrf2" path="res://test_15_map_screen/prefabs/screen_graphics.tscn" id="1_twtf5"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_twtf5"]
+size = Vector2(8, 8)
 orientation = 2
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_im3bc"]
@@ -12,18 +14,7 @@ viewport_path = NodePath("SubViewport")
 resource_local_to_scene = true
 shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_im3bc")
-
-[sub_resource type="Animation" id="Animation_twtf5"]
-resource_name = "zoom"
-length = 5.0
-loop_mode = 1
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("rig/mount")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0.2991789, -0.25083512, 0.3114649, 1, 1, 0.2991789, -0.25083512, 0.3114649, 4, 1, 0, 0, 1.033, 5, 1, 0, 0, 1.033)
+texture_filter = 2
 
 [sub_resource type="Animation" id="Animation_im3bc"]
 length = 0.001
@@ -35,36 +26,50 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 1.033)
 
+[sub_resource type="Animation" id="Animation_twtf5"]
+resource_name = "zoom"
+length = 5.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("rig/mount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1.2030113, -1.0007775, 0.3114649, 1, 1, 1.2030113, -1.0007775, 0.3114649, 4.0333333, 1, 0, 0, 3.225, 5, 1, 0, 0, 3.225)
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1rdxg"]
 _data = {
 &"RESET": SubResource("Animation_im3bc"),
 &"zoom": SubResource("Animation_twtf5")
 }
 
-[node name="Test15" type="Node3D"]
+[node name="Test15" type="Node3D" unique_id=848619175]
+script = ExtResource("1_im3bc")
+metadata/_edit_lock_ = true
 
-[node name="rig" type="Node3D" parent="."]
+[node name="rig" type="Node3D" parent="." unique_id=1356844189]
+metadata/_edit_lock_ = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="rig"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="rig" unique_id=694425224]
 transform = Transform3D(1, 0, 0, 0, 0.563, 0, 0, 0, 1, 0, 0, 0.3)
 mesh = SubResource("PlaneMesh_twtf5")
 skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_1rdxg")
+metadata/_edit_lock_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="rig"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="rig" unique_id=769710629]
 root_node = NodePath("../..")
-libraries = {
-&"": SubResource("AnimationLibrary_1rdxg")
-}
-autoplay = "zoom"
+libraries/ = SubResource("AnimationLibrary_1rdxg")
+autoplay = &"zoom"
 
-[node name="mount" type="Node3D" parent="rig"]
+[node name="mount" type="Node3D" parent="rig" unique_id=2024755356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.033)
 
-[node name="Camera3D" type="Camera3D" parent="rig/mount"]
+[node name="Camera3D" type="Camera3D" parent="rig/mount" unique_id=1550807045]
 near = 0.01
+metadata/_edit_lock_ = true
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=312456697]
 size = Vector2i(1280, 720)
 
-[node name="screen_graphics" parent="SubViewport" instance=ExtResource("1_twtf5")]
+[node name="screen_graphics" parent="SubViewport" unique_id=2085604983 instance=ExtResource("1_twtf5")]
