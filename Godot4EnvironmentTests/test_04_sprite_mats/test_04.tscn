@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://vded2u1bf818" path="res://test_04_sprite_mats/sprite_overlay_shader.gdshader" id="3_an1kt"]
 [ext_resource type="Texture2D" uid="uid://b2hw1wrtflw31" path="res://test_04_sprite_mats/HEADA1.png" id="4_a3mdo"]
 [ext_resource type="Material" uid="uid://iki24xjv8ugu" path="res://test_04_sprite_mats/mat_cyclops_sprite.tres" id="5_4bjqd"]
+[ext_resource type="Script" uid="uid://dvh800gx48864" path="res://shared/src/flying_camera.gd" id="8_0lt2g"]
 [ext_resource type="Shader" uid="uid://cy81m5rstwnsh" path="res://test_04_sprite_mats/surface/surface_shader.gdshader" id="8_akvls"]
 [ext_resource type="Texture2D" uid="uid://3rkga2ik04rp" path="res://shared/textures/tex_noise_grid_windows.tres" id="9_uuvce"]
 [ext_resource type="Material" uid="uid://dcs5v4nwiurl3" path="res://shared/materials/planar_noise_grid.tres" id="10_2vos7"]
@@ -16,6 +17,7 @@
 [ext_resource type="Material" uid="uid://si7u7leimc6a" path="res://test_04_sprite_mats/smatter_test/mat_smatter_overlay.tres" id="14_dvih7"]
 [ext_resource type="Material" uid="uid://dn2dvt73dw3bi" path="res://test_04_sprite_mats/smatter_test/mat_noise_2.tres" id="14_hx8ee"]
 [ext_resource type="ArrayMesh" uid="uid://blu1bw87dgsqs" path="res://test_04_sprite_mats/smatter_test/smatter_test_lump.obj" id="16_5elcj"]
+[ext_resource type="PackedScene" uid="uid://bgep0gb3b71su" path="res://test_04_sprite_mats/polygon_shatter/polygon_shatter.tscn" id="17_eq4us"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eyuoa"]
 render_priority = 0
@@ -77,6 +79,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, -6.18172e-08, 0.707107, 0.707107, 6
 [node name="Camera3D2" type="Camera3D" parent="." unique_id=200122334]
 transform = Transform3D(-4.371139e-08, -0.41151434, 0.9114033, 0, 0.9114033, 0.41151434, -1, 1.7987864e-08, -3.9838703e-08, 7.6000004, 6, -1)
 fov = 80.0
+script = ExtResource("8_0lt2g")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=386335893]
 canvas_cull_mask = 4294180863
@@ -140,3 +143,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 5, 0.3)
 material_override = ExtResource("14_hx8ee")
 material_overlay = ExtResource("14_dvih7")
 mesh = ExtResource("16_5elcj")
+
+[node name="PolygonShatter" parent="." unique_id=1812012257 instance=ExtResource("17_eq4us")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4, 0)
+startOnSpawn = true
+loop = true

@@ -6,18 +6,19 @@ extends CharacterBody3D
 @export var playAreaOrigin:Vector3 = Vector3()
 @export var playAreaRadius:float = 200
 
-func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 func _physics_process(delta: float) -> void:
-	
-	var horizontalPush:Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var verticalPush:float = Input.get_axis("move_down", "move_up")
+	var horizontalPush:Vector2 = Vector2()
+	var verticalPush:float = 0.0
+	if Input.is_action_pressed("attack_1"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		horizontalPush = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+		verticalPush = Input.get_axis("move_down", "move_up")
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	var friction:float = 0.95
 	var accel:float = 40.0
 	var maxSpeed:float = 25
-	
 	
 	if horizontalPush.is_zero_approx() && is_zero_approx(verticalPush):
 		var vel:Vector3 = self.velocity
@@ -45,7 +46,7 @@ func _physics_process(delta: float) -> void:
 	
 	# apply push stronger than player toward origin if they are too far away
 	if self.global_position.distance_to(playAreaOrigin) > playAreaRadius:
-		print("Pushing player back")
+		print("Pushing player back at " + str(self.global_position))
 		var toward:Vector3 = self.global_position.direction_to(playAreaOrigin)
 		self.velocity += (toward * accel * 2) * delta
 	
@@ -56,7 +57,8 @@ func _input(event: InputEvent) -> void:
 	var motion:InputEventMouseMotion = event as InputEventMouseMotion
 	if motion == null:
 		return
-	
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
 	var ratio:Vector2 = get_window_to_screen_ratio()
 	var _pitchInverted:bool = true
 	var degreesYaw:float = (-motion.relative.x) * 0.2 * ratio.y

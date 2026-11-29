@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bgep0gb3b71su"]
+
+[ext_resource type="Script" uid="uid://buj2ih6gayh4r" path="res://test_04_sprite_mats/polygon_shatter/polygon_shatter.gd" id="1_vmrw0"]
+[ext_resource type="ArrayMesh" uid="uid://cdjwpxx5htuou" path="res://test_04_sprite_mats/polygon_shatter/single_triangle.obj" id="2_mcvml"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eq4us"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="MultiMesh" id="MultiMesh_vq21c"]
+transform_format = 1
+use_colors = true
+mesh = ExtResource("2_mcvml")
+
+[sub_resource type="SphereMesh" id="SphereMesh_vq21c"]
+radius = 0.1
+height = 0.2
+
+[node name="PolygonShatter" type="Node3D" unique_id=1812012257]
+script = ExtResource("1_vmrw0")
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="." unique_id=1674291029]
+material_override = SubResource("StandardMaterial3D_eq4us")
+multimesh = SubResource("MultiMesh_vq21c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1115819774]
+mesh = SubResource("SphereMesh_vq21c")

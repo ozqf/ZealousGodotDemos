@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://2tv4t3lh752n"]
+
+[ext_resource type="Material" uid="uid://qkq7n4ykwbbk" path="res://test_04_sprite_mats/explode_test/mat_explode_test.tres" id="1_eeyib"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yturf"]
+
+[node name="ExplodeTest" type="Node3D" unique_id=631893397]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1731402440]
+material_override = ExtResource("1_eeyib")
+mesh = SubResource("BoxMesh_yturf")

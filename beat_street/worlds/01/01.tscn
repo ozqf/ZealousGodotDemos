@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://3gqftyxafxpf"]
+[gd_scene format=3 uid="uid://3gqftyxafxpf"]
 
 [ext_resource type="Material" uid="uid://cpdl3ls1phjtv" path="res://shared/world_materials/noise_concrete.tres" id="1_hf2nd"]
 [ext_resource type="PackedScene" uid="uid://dn26esbqk10ah" path="res://actor_proxies/player_start_proxy.tscn" id="2_wqyc4"]
@@ -15,116 +15,116 @@ glow_enabled = true
 fog_enabled = true
 fog_density = 0.005
 
-[node name="sandbox" type="Node3D"]
+[node name="sandbox" type="Node3D" unique_id=1191951035]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=229334126]
 environment = SubResource("Environment_nnbbp")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1446158179]
 transform = Transform3D(-0.707107, 0.664463, -0.241845, 0, 0.34202, 0.939693, 0.707107, 0.664463, -0.241845, 0, 11, 8)
 light_color = Color(0.823529, 0.647059, 0, 1)
 shadow_enabled = true
 
-[node name="CSGBox3D" type="CSGBox3D" parent="."]
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=964726806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.4335, 0)
 use_collision = true
 size = Vector3(66, 40, 66)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="CSGBox3D"]
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGBox3D" unique_id=1430729364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
 operation = 2
 use_collision = true
 size = Vector3(32, 36, 32)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=637700073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, -9)
 use_collision = true
 size = Vector3(1, 4, 1)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="."]
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=448018838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 18, 0)
 use_collision = true
 size = Vector3(4, 36, 7)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="."]
+[node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=318645012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 18, 0)
 use_collision = true
 size = Vector3(4, 36, 7)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=396243714]
 transform = Transform3D(1, -0.000274193, 0.000126283, 0.00027418, 1, 8.70085e-05, -0.000126312, -8.69667e-05, 1, -9, 2, -9)
 use_collision = true
 size = Vector3(1, 4, 1)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=883328028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, 9)
 use_collision = true
 size = Vector3(1, 4, 1)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="."]
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=280448235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
 use_collision = true
 size = Vector3(0.2, 2, 17)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="."]
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=766614814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -9)
 use_collision = true
 size = Vector3(17, 2, 0.2)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="."]
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=507764468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
 use_collision = true
 size = Vector3(17, 2, 0.2)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="."]
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=255205263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 0)
 use_collision = true
 size = Vector3(0.2, 2, 17)
 material = ExtResource("1_hf2nd")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=24093847]
 transform = Transform3D(1, -0.000274193, 0.000126283, 0.00027418, 1, 8.70085e-05, -0.000126312, -8.69667e-05, 1, -9, 2, 9)
 use_collision = true
 size = Vector3(1, 4, 1)
 material = ExtResource("1_hf2nd")
 
-[node name="actors" type="Node3D" parent="."]
+[node name="actors" type="Node3D" parent="." unique_id=1358360481]
 
-[node name="campaign" type="Node3D" parent="actors"]
+[node name="campaign" type="Node3D" parent="actors" unique_id=117133533]
 
-[node name="player_start_proxy" parent="actors/campaign" instance=ExtResource("2_wqyc4")]
+[node name="player_start_proxy" parent="actors/campaign" unique_id=1752583847 instance=ExtResource("2_wqyc4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.5)
 uuid = "9ffeed08-904b-4bd4-828b-43172276e8db"
 
-[node name="trigger_volume_proxy" parent="actors/campaign" instance=ExtResource("3_igiu4")]
-transform = Transform3D(7, 0, 0, 0, 3, 0, 0, 0, 1, -3.5, 0, -11.5)
+[node name="trigger_volume_proxy" parent="actors/campaign" unique_id=316712695 instance=ExtResource("3_igiu4")]
+transform = Transform3D(7, 0, 0, 0, 3, 0, 0, 0, 1, -3.5, 0, -4.5)
 uuid = "c279acce-9bb8-4ebd-a7d0-c04872514531"
 ent_tags = "a5a6e83a-9937-446a-b65a-a66bbcbf77ad"
 
-[node name="MobSpawner" parent="actors/campaign" instance=ExtResource("5_u8ieh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -13)
+[node name="MobSpawner" parent="actors/campaign" unique_id=1167244206 instance=ExtResource("5_u8ieh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
 uuid = "a40d507a-7bf2-43f8-ad98-441c36405233"
 
-[node name="MobSpawner2" parent="actors/campaign" instance=ExtResource("5_u8ieh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -13)
+[node name="MobSpawner2" parent="actors/campaign" unique_id=1165685393 instance=ExtResource("5_u8ieh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6)
 uuid = "0c77f90d-34f7-4ccb-97c7-b0083ff3f5ca"
 
-[node name="InfoEncounter" parent="actors/campaign" instance=ExtResource("6_r76yl")]
+[node name="InfoEncounter" parent="actors/campaign" unique_id=440221751 instance=ExtResource("6_r76yl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
 uuid = "a5a6e83a-9937-446a-b65a-a66bbcbf77ad"
 spawnPointsCSV = "a40d507a-7bf2-43f8-ad98-441c36405233,0c77f90d-34f7-4ccb-97c7-b0083ff3f5ca"
 
-[node name="remix_1" type="Node3D" parent="actors"]
+[node name="remix_1" type="Node3D" parent="actors" unique_id=472274615]
 
-[node name="rage_drop" parent="." instance=ExtResource("7_owv5b")]
+[node name="rage_drop" parent="." unique_id=1574612365 instance=ExtResource("7_owv5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.48027, 1.19209e-07, -4.89157)

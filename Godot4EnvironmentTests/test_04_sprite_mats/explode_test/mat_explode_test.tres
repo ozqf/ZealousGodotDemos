@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://qkq7n4ykwbbk"]
+
+[ext_resource type="Shader" uid="uid://b2vtu162hg3su" path="res://test_04_sprite_mats/explode_test/shdr_explode_test.gdshader" id="1_u4jis"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_u4jis")
+shader_parameter/explode_progress = 1.0

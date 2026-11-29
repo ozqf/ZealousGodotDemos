@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dnmkixtevahgl"]
+[gd_scene format=3 uid="uid://dnmkixtevahgl"]
 
 [ext_resource type="PackedScene" uid="uid://bnqgu3she2qlj" path="res://shared/prefabs/fps_player/fps_player.tscn" id="1_0cg8q"]
 [ext_resource type="Script" uid="uid://bwmfatt7y1kfs" path="res://test_11_loop/src/loop_bg.gd" id="1_xx3j8"]
@@ -28,47 +28,48 @@ ambient_light_color = Color(0.44291076, 0.44291076, 0.44291073, 1)
 fog_enabled = true
 fog_mode = 1
 fog_density = 1.0
-fog_depth_end = 350.0
+fog_depth_begin = 100.0
+fog_depth_end = 500.0
 
-[node name="Test11" type="Node3D"]
+[node name="Test11" type="Node3D" unique_id=104484656]
 
-[node name="Node3D" type="Node3D" parent="."]
+[node name="Node3D" type="Node3D" parent="." unique_id=1939707166]
 script = ExtResource("1_xx3j8")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=539280723]
 mesh = SubResource("TorusMesh_bvybm")
 skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_1psth")
 
-[node name="platforms" type="Node3D" parent="."]
+[node name="platforms" type="Node3D" parent="." unique_id=2001764806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186, -38, 4942)
 
-[node name="FpsPlayer" parent="platforms" instance=ExtResource("1_0cg8q")]
+[node name="FpsPlayer" parent="platforms" unique_id=1862602511 instance=ExtResource("1_0cg8q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="platforms"]
+[node name="CSGBox3D" type="CSGBox3D" parent="platforms" unique_id=1950281707]
 use_collision = true
 size = Vector3(48, 1, 48)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="platforms"]
+[node name="CSGBox3D3" type="CSGBox3D" parent="platforms" unique_id=428671893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 0)
 use_collision = true
 size = Vector3(48, 1, 48)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="platforms"]
+[node name="CSGBox3D4" type="CSGBox3D" parent="platforms" unique_id=495370716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 0)
 use_collision = true
 size = Vector3(48, 1, 48)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="platforms"]
+[node name="CSGBox3D5" type="CSGBox3D" parent="platforms" unique_id=2022931416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 0, 0)
 use_collision = true
 size = Vector3(48, 1, 48)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="platforms"]
+[node name="CSGBox3D2" type="CSGBox3D" parent="platforms" unique_id=437149726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 use_collision = true
 size = Vector3(1, 2, 1)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1490347844]
 environment = SubResource("Environment_0cg8q")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bt24w16d4y0l1"]
+[gd_scene format=3 uid="uid://bt24w16d4y0l1"]
 
 [ext_resource type="PackedScene" uid="uid://bnimd7hbxro5q" path="res://test_16_boarding/prefabs/player_surfing.tscn" id="1_yvidj"]
 [ext_resource type="PackedScene" uid="uid://q51ifmwe13xd" path="res://test_16_boarding/prefabs/slope_scrolling.tscn" id="2_3otfn"]
@@ -41,145 +41,145 @@ size = Vector3(24, 20, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gjsw0"]
 size = Vector3(20, 1, 20)
 
-[node name="test_16_boarding" type="Node3D"]
+[node name="test_16_boarding" type="Node3D" unique_id=85059919]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1825688020]
 environment = SubResource("Environment_4trwy")
 
-[node name="PlayerSurfing" parent="." instance=ExtResource("1_yvidj")]
+[node name="PlayerSurfing" parent="." unique_id=287782602 instance=ExtResource("1_yvidj")]
 
-[node name="spin_root" type="Node3D" parent="."]
+[node name="spin_root" type="Node3D" parent="." unique_id=908678232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -993, 41, 0)
 
-[node name="straight_spinning" type="Node3D" parent="spin_root"]
+[node name="straight_spinning" type="Node3D" parent="spin_root" unique_id=1558461516]
 script = ExtResource("5_w41xo")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="spin_root/straight_spinning"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="spin_root/straight_spinning" unique_id=1855634469]
 transform = Transform3D(0.5062359, -0.7111058, 0.48790753, 0.18301275, 0.6414566, 0.7450099, -0.8427524, -0.28785744, 0.45486984, 993, -26, 0)
 light_color = Color(1, 0.9975, 0.97, 1)
 shadow_enabled = true
 
-[node name="centre_mountain" type="MeshInstance3D" parent="spin_root/straight_spinning"]
+[node name="centre_mountain" type="MeshInstance3D" parent="spin_root/straight_spinning" unique_id=884458114]
 mesh = SubResource("CylinderMesh_w41xo")
 surface_material_override/0 = ExtResource("2_8rcgm")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="spin_root/straight_spinning"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="spin_root/straight_spinning" unique_id=680146621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2018, -1184, 344)
 visible = false
 mesh = SubResource("CylinderMesh_4trwy")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="spin_root/straight_spinning"]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="spin_root/straight_spinning" unique_id=691507651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1214, -967, -1432)
 visible = false
 mesh = SubResource("CylinderMesh_4trwy")
 
-[node name="landscape" type="MeshInstance3D" parent="spin_root/straight_spinning"]
+[node name="landscape" type="MeshInstance3D" parent="spin_root/straight_spinning" unique_id=1724130321]
 transform = Transform3D(100, 0, 0, 0, 400, 0, 0, 0, 100, 16, -2000, 9)
 mesh = ExtResource("3_4trwy")
 surface_material_override/0 = ExtResource("5_75612")
 
-[node name="landscape2" type="MeshInstance3D" parent="spin_root/straight_spinning"]
-transform = Transform3D(400, 0, 0, 0, 400, 0, 0, 0, 400, 16, -1584.8799, 9)
+[node name="landscape2" type="MeshInstance3D" parent="spin_root/straight_spinning" unique_id=469622191]
+transform = Transform3D(-400, 0, -3.496911e-05, 0, 400, 0, 3.496911e-05, 0, -400, 16, -1584.8799, 9)
 mesh = ExtResource("3_4trwy")
 surface_material_override/0 = ExtResource("5_75612")
 
-[node name="tilted_spinning" type="Node3D" parent="spin_root"]
+[node name="tilted_spinning" type="Node3D" parent="spin_root" unique_id=1896383492]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
 
-[node name="spinner" type="Node3D" parent="spin_root/tilted_spinning"]
+[node name="spinner" type="Node3D" parent="spin_root/tilted_spinning" unique_id=430870935]
 script = ExtResource("5_w41xo")
 degreesPerSecond = -24.0
 
-[node name="torus" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner"]
+[node name="torus" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner" unique_id=1309192409]
 mesh = ExtResource("4_gjsw0")
 skeleton = NodePath("../../../../slope")
 surface_material_override/0 = ExtResource("2_8rcgm")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner" unique_id=484949093]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 982, -20.5, -35.507042)
 visible = false
 mesh = SubResource("BoxMesh_3otfn")
 skeleton = NodePath("../../../..")
 surface_material_override/0 = ExtResource("2_8rcgm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner" unique_id=1832785336]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 1004, -20.5, -35.507042)
 visible = false
 mesh = SubResource("BoxMesh_3otfn")
 skeleton = NodePath("../../../..")
 surface_material_override/0 = ExtResource("2_8rcgm")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner"]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner" unique_id=1484498653]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, -1019, -20.5, -35.507042)
 visible = false
 mesh = SubResource("BoxMesh_3otfn")
 skeleton = NodePath("../../../..")
 surface_material_override/0 = ExtResource("2_8rcgm")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner"]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="spin_root/tilted_spinning/spinner" unique_id=1952858968]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, -997, -20.5, -35.507042)
 visible = false
 mesh = SubResource("BoxMesh_3otfn")
 skeleton = NodePath("../../../..")
 surface_material_override/0 = ExtResource("2_8rcgm")
 
-[node name="cage" type="Node3D" parent="."]
+[node name="cage" type="Node3D" parent="." unique_id=583452638]
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="cage"]
+[node name="StaticBody3D2" type="StaticBody3D" parent="cage" unique_id=330436973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D2" unique_id=186548443]
 shape = SubResource("BoxShape3D_yvidj")
 
-[node name="StaticBody3D3" type="StaticBody3D" parent="cage"]
+[node name="StaticBody3D3" type="StaticBody3D" parent="cage" unique_id=1037201053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49999952, -9.999999)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D3"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D3" unique_id=2022844340]
 shape = SubResource("BoxShape3D_yvidj")
 
-[node name="StaticBody3D4" type="StaticBody3D" parent="cage"]
+[node name="StaticBody3D4" type="StaticBody3D" parent="cage" unique_id=592108980]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D4"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D4" unique_id=1700324823]
 shape = SubResource("BoxShape3D_8rcgm")
 
-[node name="StaticBody3D5" type="StaticBody3D" parent="cage"]
+[node name="StaticBody3D5" type="StaticBody3D" parent="cage" unique_id=1922617268]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D5"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cage/StaticBody3D5" unique_id=1902033134]
 shape = SubResource("BoxShape3D_3otfn")
 
-[node name="slope" type="Node3D" parent="."]
+[node name="slope" type="Node3D" parent="." unique_id=1313425962]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="slope"]
+[node name="CSGBox3D" type="CSGBox3D" parent="slope" unique_id=424005526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="slope"]
+[node name="CSGBox3D2" type="CSGBox3D" parent="slope" unique_id=723738557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="slope"]
+[node name="CSGBox3D3" type="CSGBox3D" parent="slope" unique_id=1448039477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 2, 0)
 size = Vector3(8, 5, 20)
 
-[node name="snow_board_trail" parent="slope/CSGBox3D3" instance=ExtResource("7_7n1m7")]
+[node name="snow_board_trail" parent="slope/CSGBox3D3" unique_id=1300451142 instance=ExtResource("7_7n1m7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -2, 9)
 
-[node name="snow_board_trail2" parent="slope/CSGBox3D3" instance=ExtResource("7_7n1m7")]
+[node name="snow_board_trail2" parent="slope/CSGBox3D3" unique_id=1009948101 instance=ExtResource("7_7n1m7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -2, -9)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="slope/CSGBox3D3"]
+[node name="CSGBox3D4" type="CSGBox3D" parent="slope/CSGBox3D3" unique_id=1101598870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -1.9999998, -10.499996)
 size = Vector3(27, 1, 1)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="slope/CSGBox3D3"]
+[node name="CSGBox3D5" type="CSGBox3D" parent="slope/CSGBox3D3" unique_id=589165944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, -1.9999998, 10.500004)
 size = Vector3(27, 1, 1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="slope"]
+[node name="StaticBody3D" type="StaticBody3D" parent="slope" unique_id=679086349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4330127, -0.25)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="slope/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="slope/StaticBody3D" unique_id=1395777012]
 shape = SubResource("BoxShape3D_gjsw0")
 
-[node name="scrolling_ground" parent="slope" instance=ExtResource("2_3otfn")]
+[node name="scrolling_ground" parent="slope" unique_id=959774795 instance=ExtResource("2_3otfn")]

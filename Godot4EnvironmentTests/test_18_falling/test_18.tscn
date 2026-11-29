@@ -1,33 +1,51 @@
 [gd_scene format=3 uid="uid://b80c5meotfhcm"]
 
 [ext_resource type="PackedScene" uid="uid://bwokg1mxy1yn" path="res://test_18_falling/prefabs/falling_player.tscn" id="1_6d264"]
+[ext_resource type="Environment" uid="uid://bjw5esixi0lhf" path="res://test_18_falling/env/falling_sky_env_2b.tres" id="1_ihmhc"]
 [ext_resource type="PackedScene" uid="uid://k72ntn8ov8o1" path="res://test_18_falling/prefabs/falling_enemy.tscn" id="2_m30vg"]
+[ext_resource type="Script" uid="uid://3umikf874pgl" path="res://test_18_falling/src/falling_fog_volume.gd" id="2_umy64"]
+[ext_resource type="Script" uid="uid://fiu4e0vco1ac" path="res://test_18_falling/src/falling_prop.gd" id="3_w3xx2"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_1fece"]
 flip_faces = true
 radius = 500.0
 height = 1000.0
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6d264"]
-sky_top_color = Color(0.38908678, 0.42452234, 0.67996997, 1)
-sky_horizon_color = Color(0.8218969, 0.5745246, 0.63917756, 1)
-ground_bottom_color = Color(0.33580002, 0.46, 0.44136998, 1)
-ground_horizon_color = Color(0.7339709, 0.63794136, 0.5161954, 1)
-ground_curve = 0.012745585
-sun_angle_max = 0.0
+[sub_resource type="QuadMesh" id="QuadMesh_m30vg"]
+size = Vector2(16000, 16000)
+orientation = 1
 
-[sub_resource type="Sky" id="Sky_m30vg"]
-sky_material = SubResource("ProceduralSkyMaterial_6d264")
+[sub_resource type="Gradient" id="Gradient_m30vg"]
+offsets = PackedFloat32Array(0.16722408, 0.22408026, 1)
+colors = PackedColorArray(0.22352941, 0.09411765, 0.4, 1, 0.16470589, 0.22352941, 0.45882353, 1, 0.84599996, 0.8928, 0.9, 1)
 
-[sub_resource type="Environment" id="Environment_w3xx2"]
-background_mode = 2
-sky = SubResource("Sky_m30vg")
-fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.3372549, 0.45882353, 0.44313726, 1)
-fog_density = 1.0
-fog_sky_affect = 0.0
-fog_depth_end = 3000.0
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_w3xx2"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_umy64"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_w3xx2")
+color_ramp = SubResource("Gradient_m30vg")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m30vg"]
+albedo_texture = SubResource("NoiseTexture2D_umy64")
+uv1_scale = Vector3(0.001, 0.001, 0.001)
+uv1_triplanar = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_w3xx2"]
+size = Vector2(8000, 8000)
+orientation = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_ihmhc"]
+flip_faces = true
+size = Vector2(8000, 8000)
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pag61"]
+albedo_texture = SubResource("NoiseTexture2D_umy64")
+uv1_scale = Vector3(0.001, 0.001, 0.001)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fece"]
 transparency = 1
@@ -64,27 +82,9 @@ scale_curve = SubResource("CurveTexture_6d264")
 [sub_resource type="QuadMesh" id="QuadMesh_1fece"]
 size = Vector2(6, 2)
 
-[sub_resource type="QuadMesh" id="QuadMesh_m30vg"]
-size = Vector2(8000, 8000)
-orientation = 1
-
-[sub_resource type="Gradient" id="Gradient_m30vg"]
-offsets = PackedFloat32Array(0.36969697, 1)
-colors = PackedColorArray(0.6351, 0.73, 0.7094384, 1, 0.84599996, 0.8928, 0.9, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_w3xx2"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_umy64"]
-width = 1024
-height = 1024
-noise = SubResource("FastNoiseLite_w3xx2")
-color_ramp = SubResource("Gradient_m30vg")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m30vg"]
-albedo_texture = SubResource("NoiseTexture2D_umy64")
-uv1_scale = Vector3(0.001, 0.001, 0.001)
-uv1_triplanar = true
+[sub_resource type="FogMaterial" id="FogMaterial_w3xx2"]
+albedo = Color(0.601223, 0.601223, 0.6012228, 1)
+edge_fade = 0.7464263
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_w3xx2"]
 radius = 200.0
@@ -102,7 +102,24 @@ mesh = SubResource("SphereMesh_1fece")
 transform = Transform3D(0.7071068, -0.61237246, 0.35355344, 0, 0.50000006, 0.8660254, -0.7071068, -0.61237246, 0.3535534, 0, 9, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=424743769]
-environment = SubResource("Environment_w3xx2")
+environment = ExtResource("1_ihmhc")
+
+[node name="ground_plane" type="MeshInstance3D" parent="." unique_id=1828539801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -600, 2)
+visible = false
+mesh = SubResource("QuadMesh_m30vg")
+surface_material_override/0 = SubResource("StandardMaterial3D_m30vg")
+
+[node name="ground_plane2" type="MeshInstance3D" parent="." unique_id=1507035795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -600, 2)
+mesh = SubResource("QuadMesh_w3xx2")
+surface_material_override/0 = SubResource("StandardMaterial3D_m30vg")
+
+[node name="sky_plane" type="MeshInstance3D" parent="." unique_id=1787470351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 600, 2)
+visible = false
+mesh = SubResource("QuadMesh_ihmhc")
+surface_material_override/0 = SubResource("StandardMaterial3D_pag61")
 
 [node name="falling_player" parent="." unique_id=13763753 groups=["player"] instance=ExtResource("1_6d264")]
 
@@ -123,19 +140,23 @@ top_level = true
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="falling_player/gameplay_origin" unique_id=1833273099]
 
-[node name="MeshInstance3D2" parent="." unique_id=1688785572 instance=ExtResource("2_m30vg")]
+[node name="FogVolume" type="FogVolume" parent="falling_player" unique_id=1489729162]
+size = Vector3(200, 40, 200)
+shape = 0
+material = SubResource("FogMaterial_w3xx2")
+script = ExtResource("2_umy64")
+
+[node name="falling_enemy" parent="." unique_id=1688785572 instance=ExtResource("2_m30vg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.242306, -7.6739116, -22.910572)
+moving = false
 
-[node name="MeshInstance3D5" parent="." unique_id=1557219863 instance=ExtResource("2_m30vg")]
+[node name="falling_enemy2" parent="." unique_id=1557219863 instance=ExtResource("2_m30vg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.757694, 5.2919617, -7.910572)
+moving = false
 
-[node name="MeshInstance3D6" parent="." unique_id=2132502427 instance=ExtResource("2_m30vg")]
+[node name="falling_enemy3" parent="." unique_id=2132502427 instance=ExtResource("2_m30vg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.242306, 0, 12.089428)
-
-[node name="ground_plane" type="MeshInstance3D" parent="." unique_id=1828539801]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -600, 2)
-mesh = SubResource("QuadMesh_m30vg")
-surface_material_override/0 = SubResource("StandardMaterial3D_m30vg")
+moving = false
 
 [node name="plane" type="Node3D" parent="." unique_id=1652523898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 20, -77)
@@ -221,41 +242,57 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98, -7, -10)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 14, -9)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="falling_crates_cluster" unique_id=2144681984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 9, 1)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="falling_crates_cluster" unique_id=1267145178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1, -3)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="falling_crates_cluster" unique_id=1746759520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 5)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="falling_crates_cluster" unique_id=1515766958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, -4)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="falling_crates_cluster" unique_id=1348432358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -6, 1)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="falling_crates_cluster" unique_id=1142768581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -12, -5)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="falling_crates_cluster" unique_id=298732459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -13, 3)
 use_collision = true
 size = Vector3(6, 6, 6)
+script = ExtResource("3_w3xx2")
+randomise = true
 
 [node name="Area3D" type="Area3D" parent="falling_crates_cluster" unique_id=470610246]
 

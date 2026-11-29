@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" load_steps=4 format=3 uid="uid://df51sv1y504ut"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://df51sv1y504ut"]
 
 [sub_resource type="Gradient" id="Gradient_w4vpp"]
 colors = PackedColorArray(0.12591085, 0.12591085, 0.12591082, 1, 0.8089983, 0.8089983, 0.8089982, 1)

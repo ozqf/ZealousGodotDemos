@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cqg0661ietawm"]
+
+[ext_resource type="PackedScene" uid="uid://bwokg1mxy1yn" path="res://test_18_falling/prefabs/falling_player.tscn" id="1_drfqa"]
+[ext_resource type="Environment" uid="uid://bjw5esixi0lhf" path="res://test_18_falling/env/falling_sky_env_2b.tres" id="1_oy0cn"]
+[ext_resource type="Script" uid="uid://w7qpursi7b5j" path="res://test_18_falling/src/bg_multimesh.gd" id="2_xolby"]
+
+[sub_resource type="Gradient" id="Gradient_drfqa"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xolby"]
+noise_type = 3
+frequency = 0.1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_oy0cn"]
+noise = SubResource("FastNoiseLite_xolby")
+color_ramp = SubResource("Gradient_drfqa")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oy0cn"]
+albedo_texture = SubResource("NoiseTexture2D_oy0cn")
+texture_filter = 2
+distance_fade_mode = 1
+distance_fade_min_distance = 3433.06
+distance_fade_max_distance = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qp8hb"]
+flip_faces = true
+size = Vector2(8000, 8000)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rvtwq"]
+
+[sub_resource type="MultiMesh" id="MultiMesh_vq21c"]
+transform_format = 1
+mesh = SubResource("BoxMesh_rvtwq")
+
+[node name="Test18b" type="Node3D" unique_id=1319670294]
+
+[node name="falling_player" parent="." unique_id=1803146802 instance=ExtResource("1_drfqa")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1316060339]
+environment = ExtResource("1_oy0cn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=187654219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 600, 0)
+material_override = SubResource("StandardMaterial3D_oy0cn")
+mesh = SubResource("PlaneMesh_qp8hb")
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="." unique_id=1457060277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1500, 0)
+multimesh = SubResource("MultiMesh_vq21c")
+script = ExtResource("2_xolby")
+size = Vector2(10000, 10000)
+initialCount = 5000

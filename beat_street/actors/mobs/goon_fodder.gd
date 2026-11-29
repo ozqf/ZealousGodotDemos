@@ -17,6 +17,7 @@ func _ready() -> void:
 	_hitbox.set_subject(_model)
 
 func _start_random_move() -> void:
+	print("Start random move")
 	var r:float = randf()
 	if r > 0.75:
 		_model.buffer_move("sweep", _speedMul)
@@ -46,10 +47,10 @@ func _physics_process(_delta:float) -> void:
 
 	if flatDist < (MELEE_RANGE * MELEE_RANGE):
 		pushDir = Vector3()
+		_model.set_look_yaw(yawToTarget)
 		#_model.begin_move("spin_back_kick", _speedMul)
 		_start_random_move()
 		#_model.buffer_move("sweep", _speedMul)
-		#_model.set_look_yaw(yawToTarget)
 	else:
 		pushDir.x = -sin(yawToTarget)
 		pushDir.z = -cos(yawToTarget)

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cdjwpxx5htuou"
+path="res://.godot/imported/single_triangle.obj-79b9ac9f0fdae93fab89b21f38c4d20d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/single_triangle.obj-79b9ac9f0fdae93fab89b21f38c4d20d.mesh"]
+
+source_file="res://test_04_sprite_mats/polygon_shatter/single_triangle.obj"
+dest_files=["res://.godot/imported/single_triangle.obj-79b9ac9f0fdae93fab89b21f38c4d20d.mesh", "res://.godot/imported/single_triangle.obj-79b9ac9f0fdae93fab89b21f38c4d20d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
