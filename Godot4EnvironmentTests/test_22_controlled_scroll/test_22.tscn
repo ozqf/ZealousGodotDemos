@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c3nf6mbex46ym"]
+
+[ext_resource type="Script" uid="uid://dpfyoiw0o8omj" path="res://test_22_controlled_scroll/src/controlled_scroll.gd" id="1_mfame"]
+
+[node name="Test22" type="Node3D" unique_id=613393663]
+
+[node name="scroll" type="Node3D" parent="." unique_id=51484510]
+script = ExtResource("1_mfame")
+chunkCount = 8
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2115388041]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 14, -14)

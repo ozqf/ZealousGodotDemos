@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dq12ia2egdv3g"]
+
+[ext_resource type="Script" uid="uid://gp6dydnrs228" path="res://test_22_controlled_scroll/src/scroll_chunk.gd" id="1_yk25o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vq21c"]
+size = Vector3(16, 1, 32)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vq21c"]
+flip_faces = true
+top_radius = 8.0
+bottom_radius = 8.0
+height = 32.0
+cap_top = false
+cap_bottom = false
+
+[node name="chunk" type="Node3D" unique_id=2011292450]
+script = ExtResource("1_yk25o")
+size = Vector3(16, 1, 32)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=170160183]
+mesh = SubResource("BoxMesh_vq21c")
+skeleton = NodePath("../..")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=349611256]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 13, 0)
+spot_range = 31.0
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1854770264]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8, 0)
+mesh = SubResource("CylinderMesh_vq21c")

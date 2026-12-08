@@ -5,8 +5,9 @@ sky_top_color = Color(0.38908678, 0.42452234, 0.67996997, 1)
 sky_horizon_color = Color(0.8235294, 0.5764706, 0.6392157, 1)
 sky_curve = 0.027451564
 sky_cover_modulate = Color(0.8, 0.6505334, 0.32800004, 1)
-ground_bottom_color = Color(0.14509805, 0.09411765, 0.4, 1)
-ground_horizon_color = Color(0.36, 0.30144, 0.1404, 1)
+ground_bottom_color = Color(0.43137255, 0.3647059, 0.42745098, 1)
+ground_horizon_color = Color(0.54509807, 0.46666667, 0.5019608, 1)
+ground_curve = 0.008122505
 sun_angle_max = 0.0
 
 [sub_resource type="Sky" id="Sky_ihmhc"]
@@ -18,7 +19,7 @@ sky = SubResource("Sky_ihmhc")
 tonemap_mode = 2
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.14509805, 0.09411765, 0.4, 1)
+fog_light_color = Color(0.43137255, 0.3647059, 0.42745098, 1)
 fog_density = 1.0
 fog_sky_affect = 0.0
 fog_depth_curve = 0.42044812

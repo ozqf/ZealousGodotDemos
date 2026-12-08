@@ -9,7 +9,7 @@ extends CharacterBody3D
 func _physics_process(delta: float) -> void:
 	var horizontalPush:Vector2 = Vector2()
 	var verticalPush:float = 0.0
-	if Input.is_action_pressed("attack_1"):
+	if Input.is_action_pressed("attack_2"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		horizontalPush = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 		verticalPush = Input.get_axis("move_down", "move_up")

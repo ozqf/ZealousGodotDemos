@@ -16,10 +16,11 @@ size = Vector2(16000, 16000)
 orientation = 1
 
 [sub_resource type="Gradient" id="Gradient_m30vg"]
-offsets = PackedFloat32Array(0.16722408, 0.22408026, 1)
-colors = PackedColorArray(0.22352941, 0.09411765, 0.4, 1, 0.16470589, 0.22352941, 0.45882353, 1, 0.84599996, 0.8928, 0.9, 1)
+offsets = PackedFloat32Array(0, 0.1270903, 1)
+colors = PackedColorArray(0.43137255, 0.3647059, 0.42745098, 1, 0.27910295, 0.2305944, 0.2763061, 1, 0.84599996, 0.8928, 0.9, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_w3xx2"]
+frequency = 0.0031
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_umy64"]
 width = 1024
@@ -29,13 +30,13 @@ color_ramp = SubResource("Gradient_m30vg")
 seamless = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m30vg"]
+render_priority = -1
 albedo_texture = SubResource("NoiseTexture2D_umy64")
 uv1_scale = Vector3(0.001, 0.001, 0.001)
 uv1_triplanar = true
-
-[sub_resource type="QuadMesh" id="QuadMesh_w3xx2"]
-size = Vector2(8000, 8000)
-orientation = 1
+uv1_world_triplanar = true
+texture_filter = 2
+disable_receive_shadows = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_ihmhc"]
 flip_faces = true
@@ -46,6 +47,10 @@ orientation = 1
 albedo_texture = SubResource("NoiseTexture2D_umy64")
 uv1_scale = Vector3(0.001, 0.001, 0.001)
 uv1_triplanar = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_w3xx2"]
+size = Vector2(8000, 8000)
+orientation = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fece"]
 transparency = 1
@@ -86,6 +91,8 @@ size = Vector2(6, 2)
 albedo = Color(0.601223, 0.601223, 0.6012228, 1)
 edge_fade = 0.7464263
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihmhc"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_w3xx2"]
 radius = 200.0
 
@@ -110,16 +117,18 @@ visible = false
 mesh = SubResource("QuadMesh_m30vg")
 surface_material_override/0 = SubResource("StandardMaterial3D_m30vg")
 
-[node name="ground_plane2" type="MeshInstance3D" parent="." unique_id=1507035795]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -600, 2)
-mesh = SubResource("QuadMesh_w3xx2")
-surface_material_override/0 = SubResource("StandardMaterial3D_m30vg")
-
 [node name="sky_plane" type="MeshInstance3D" parent="." unique_id=1787470351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 600, 2)
 visible = false
 mesh = SubResource("QuadMesh_ihmhc")
 surface_material_override/0 = SubResource("StandardMaterial3D_pag61")
+
+[node name="ground_plane2" type="MeshInstance3D" parent="." unique_id=1507035795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -300, 2)
+cast_shadow = 0
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_w3xx2")
+surface_material_override/0 = SubResource("StandardMaterial3D_m30vg")
 
 [node name="falling_player" parent="." unique_id=13763753 groups=["player"] instance=ExtResource("1_6d264")]
 
@@ -180,10 +189,11 @@ use_collision = true
 size = Vector3(100, 0.5, 12)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="plane" unique_id=1209459429]
-transform = Transform3D(0.9063077, 0, -0.42261824, 0.42261824, -4.371139e-08, 0.9063077, -1.847323e-08, -1, -3.961597e-08, 0, 0, 7.875)
+transform = Transform3D(0.9999999, 0, 0, 0, -4.371139e-08, 0.99999994, 0, -0.99999994, -4.371138e-08, 0, 0, 7.875)
 use_collision = true
 radius = 12.0
 height = 80.0
+material = SubResource("StandardMaterial3D_ihmhc")
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="plane/CSGCylinder3D" unique_id=272531355]
 operation = 2
